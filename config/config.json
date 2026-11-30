@@ -517,8 +517,8 @@
     "_comment": "The agent's NSE paper account (src/agent/nse_paper_account.py). With nse_auto_paper_trade on (the default), NSE tickets fill as paper trades against this cash, net of the NSE costs below, under the backtest's rules: no adding to a holding, no short selling, sells close the whole position. Remove or set to 0 to go back to leaving tickets pending for the operator.",
     "starting_capital_kes": 200000,
     "add_to_winners": {
-      "_comment": "A buy signal on a holding adds to it only when selling the whole position now would already be profitable after costs, the price is at least min_gain_pct above the last entry, fewer than max_adds adds have been made, and the position stays within max_position_pct of the account at cost. Each add is add_size_pct of a new position's size. Set enabled to false to never add.",
-      "enabled": true,
+      "_comment": "A buy signal on a holding adds to it only when selling the whole position now would already be profitable after costs, the price is at least min_gain_pct above the last entry, fewer than max_adds adds have been made, and the position stays within max_position_pct of the account at cost. Each add is add_size_pct of a new position's size. Set enabled to false to never add. Off since 28 November 2026 with the pause on new NSE buys (see trading_limits); set it back to true to resume.",
+      "enabled": false,
       "min_gain_pct": 0.05,
       "max_adds": 2,
       "add_size_pct": 0.5,
@@ -542,11 +542,11 @@
     "_cash_yield_note": "Idle cash earns interest daily, as if swept into a money market fund or T-bills, with 15% withholding tax on the interest. Leave cash_yield_pct out to use benchmarks.tbill_rate_pct; set it to 0 to switch interest off.",
     "interest_withholding_pct": 0.15,
     "trading_limits": {
-      "_comment": "How often and how big the paper account may trade (src/agent/nse_paper_account.py). An order is capped at max_adv_fraction of the stock's average daily volume over adv_days; a signal cannot sell a position held for less than min_holding_days (stops still can); at most max_new_positions_per_week new holdings are opened in any 7 days (adds do not count); and sale proceeds are not spendable until settlement_days trading days later (CDSC's T+3).",
+      "_comment": "How often and how big the paper account may trade (src/agent/nse_paper_account.py). An order is capped at max_adv_fraction of the stock's average daily volume over adv_days; a signal cannot sell a position held for less than min_holding_days (stops still can); at most max_new_positions_per_week new holdings are opened in any 7 days (adds do not count); and sale proceeds are not spendable until settlement_days trading days later (CDSC's T+3). New buys are paused since 28 November 2026 (max_new_positions_per_week 0, add_to_winners off): backtests on NSE prices from June 2009 to June 2026 showed the signal strategies, nse_rotation included, losing money after costs and stops. Signals are still recorded, and sells and stops still run. The dividend sleeve is not affected. To resume, set max_new_positions_per_week back to 2 and add_to_winners.enabled to true.",
       "max_adv_fraction": 0.1,
       "adv_days": 20,
       "min_holding_days": 30,
-      "max_new_positions_per_week": 2,
+      "max_new_positions_per_week": 0,
       "settlement_days": 3
     }
   },
